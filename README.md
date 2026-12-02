@@ -4,6 +4,7 @@
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)](https://jupyter.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://spam-base-knn-classification.streamlit.app/)
 
 A machine learning project evaluating the impact of **Feature Selection** on distance-based classification using the **UCI Spambase Dataset**. The project benchmarks a baseline KNN classifier (57 features) against an optimized KNN classifier (top 20 features) to mitigate the **Curse of Dimensionality**.
 
