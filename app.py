@@ -191,6 +191,8 @@ def compute_separability(df: pd.DataFrame, features: list[str]) -> pd.DataFrame:
                 "KL Divergence": round(float(entropy(p_prob, q_prob)), 4),
             }
         )
+    if not rows:
+        return pd.DataFrame(columns=["Feature", "KS Statistic", "KS p-value", "KL Divergence"])
     return pd.DataFrame(rows).sort_values("KS Statistic", ascending=False).reset_index(drop=True)
 
 
@@ -267,7 +269,10 @@ elif page == "📊 Feature Analytics":
     else:
         st.markdown('<div class="glass-card"><h3>1. Feature Separability Ranking (KS Test & KL Divergence)</h3></div>', unsafe_allow_html=True)
         sep_df = compute_separability(filtered_df, TOP_10_FEATURES)
-        st.dataframe(sep_df, use_container_width=True, hide_index=True)
+        if sep_df.empty:
+            st.info("Select both **Ham** and **Spam** in the sidebar filter to compute KS & KL separability.")
+        else:
+            st.dataframe(sep_df, use_container_width=True, hide_index=True)
 
         st.markdown('<div class="glass-card"><h3>2. Feature Distribution & SHAP-Style Impact</h3></div>', unsafe_allow_html=True)
         c1, c2 = st.columns([2, 1])
